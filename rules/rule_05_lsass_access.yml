@@ -1,0 +1,21 @@
+# Règle Sigma 05 : Accès mémoire au processus critique LSASS (T1003.001)
+title: Acces a la memoire de lsass.exe                        # Titre de la règle
+id: cybercorp-rule-05                                         # Identifiant unique
+status: experimental                                          # Statut (règle volontairement large pour illustrer les faux positifs)
+description: Detecte tout processus ouvrant un acces vers lsass.exe (vol potentiel d'identifiants)
+author: Audit SOC CYBERCORP                                   # Auteur
+level: critical                                               # Gravité critique : LSASS contient les secrets en mémoire
+mitre_attack:                                                 # Référence MITRE ATT&CK
+  tactic: Credential Access                                   # Tactique : vol d'identifiants
+  technique_id: T1003.001                                     # Technique : vidage mémoire LSASS
+  technique_name: LSASS Memory                                # Nom de la technique
+
+logsource:                                                    # Source de logs nécessaire
+  product: windows                                            # Windows
+  category: process_access                                    # Accès entre processus (Sysmon 10)
+
+detection:                                                    # Critères de détection
+  selection:                                                  # Règle volontairement sans filtre d'exclusion
+    EventID: 10                                               # Sysmon EventID 10 = ProcessAccess (un processus lit un autre)
+    TargetImage|endswith: '\lsass.exe'                        # Le processus ciblé est lsass.exe
+  condition: selection                                        # Déclenche sur tout accès à lsass.exe (inclut des processus Windows légitimes !)

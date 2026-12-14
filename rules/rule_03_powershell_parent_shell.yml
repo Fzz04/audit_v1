@@ -1,0 +1,24 @@
+# Règle Sigma 03 : PowerShell lancé par un script ou un shell Windows (T1059.001)
+title: PowerShell lance par wscript ou cmd                    # Titre de la règle
+id: cybercorp-rule-03                                         # Identifiant unique
+status: experimental                                          # Statut
+description: Detecte PowerShell demarre par un processus parent suspect (wscript.exe ou cmd.exe)
+author: Audit SOC CYBERCORP                                   # Auteur
+level: high                                                   # Gravité élevée
+mitre_attack:                                                 # Référence MITRE ATT&CK
+  tactic: Execution                                           # Tactique : exécution de code
+  technique_id: T1059.001                                     # Technique : PowerShell
+  technique_name: PowerShell                                  # Nom officiel
+
+logsource:                                                    # Source nécessaire
+  product: windows                                            # Windows
+  category: process_creation                                  # Création de processus
+
+detection:                                                    # Critères de détection
+  selection:                                                  # Critères combinés
+    EventID: 1                                                # Sysmon EventID 1
+    Image|endswith: '\powershell.exe'                         # Programme enfant = PowerShell
+    ParentImage|endswith:                                     # Programme parent qui l'a démarré
+      - '\wscript.exe'                                        # Lancé depuis un script VBS
+      - '\cmd.exe'                                            # Ou lancé depuis l'invite de commande cmd.exe
+  condition: selection                                        # Déclenchement si 'selection' correspond

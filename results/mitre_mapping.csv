@@ -1,0 +1,14 @@
+﻿Technique,Tactique,LogSourceNecessaire,Presente
+T1059.005 - Visual Basic (VBS),Execution,Sysmon EventID 1 / Security 4688 (Process Creation),oui
+T1059.001 - PowerShell,Execution,"Sysmon EventID 1 / PowerShell 4103, 4104, 800",oui
+T1059.003 - Windows Command Shell (cmd.exe),Execution,Sysmon EventID 1 / Security 4688,oui
+T1027 - Obfuscated Files or Information (-enc Base64),Defense Evasion,Sysmon EventID 1 (CommandLine) / PowerShell 4104,oui
+T1562.001 - Impair Defenses (Bypass AMSI / ScriptBlockLogging),Defense Evasion,PowerShell Script Block Logging (EventID 4104) / Sysmon EventID 1,oui
+T1033 - System Owner/User Discovery (whoami),Discovery,Sysmon EventID 1 / Security 4688,oui
+T1003.001 - OS Credential Dumping: LSASS Memory,Credential Access,Sysmon EventID 10 (ProcessAccess sur lsass.exe),oui
+T1569.002 - System Services: Service Execution (PsExec),Execution,System EventID 7045 / Security 4697 / Sysmon EventID 1 (services.exe),oui
+T1021.002 - Remote Services: SMB / Admin Shares & RPC,Lateral Movement,"Security 4624 (LogonType 3), 5140/5145 / Sysmon EventID 3 (ports 135, 445)",oui
+T1071.001 - Application Layer Protocol: Web Protocols (C2 HTTP),Command and Control,Sysmon EventID 3 (NetworkConnect) / Proxy Web,oui
+T1110 - Brute Force (échecs d'authentification),Credential Access,Security EventID 4625 (Failed Logon),non
+T1053.005 - Scheduled Task/Job (persistance par tâche planifiée),Persistence,Security EventID 4698 / TaskScheduler 106,non
+T1566.001 - Phishing: Spearphishing Attachment,Initial Access,Logs passerelle Email (SMTP/O365) / Proxy,non

@@ -1,0 +1,24 @@
+# Règle Sigma 07 : Connexion réseau PowerShell vers les ports d'administration RPC/SMB (T1021.002)
+title: Connexion reseau PowerShell vers ports RPC ou SMB      # Titre de la règle
+id: cybercorp-rule-07                                         # Identifiant unique
+status: experimental                                          # Statut
+description: Detecte powershell.exe initiant une connexion reseau vers le port 135 (RPC) ou 445 (SMB)
+author: Audit SOC CYBERCORP                                   # Auteur
+level: high                                                   # Gravité élevée (signe fréquent de mouvement latéral)
+mitre_attack:                                                 # Référence MITRE ATT&CK
+  tactic: Lateral Movement                                    # Tactique : déplacement latéral vers d'autres machines
+  technique_id: T1021.002                                     # Technique : SMB / Windows Admin Shares
+  technique_name: SMB/Windows Admin Shares                    # Nom de la technique
+
+logsource:                                                    # Source nécessaire
+  product: windows                                            # Windows
+  category: network_connection                                # Connexions réseau sortantes (Sysmon 3)
+
+detection:                                                    # Critères
+  selection:                                                  # Tous ces critères doivent être vrais
+    EventID: 3                                                # Sysmon EventID 3 = NetworkConnect (connexion réseau)
+    Image|endswith: '\powershell.exe'                         # Le processus qui ouvre la connexion est PowerShell
+    DestinationPort:                                          # Port cible typique d'administration à distance
+      - 135                                                   # Port RPC (utilisé pour piloter les services à distance)
+      - 445                                                   # Port SMB (partages réseau Windows)
+  condition: selection                                        # Condition finale

@@ -1,0 +1,24 @@
+# Règle Sigma 02 : Détection de commande PowerShell encodée en Base64 (T1027)
+title: Commande PowerShell encodee en Base64 (-enc)           # Titre de la règle
+id: cybercorp-rule-02                                         # Identifiant unique
+status: experimental                                          # Statut de la règle
+description: Detecte PowerShell lance avec l'option -enc pour masquer le code  # Explication simple
+author: Audit SOC CYBERCORP                                   # Auteur
+level: high                                                   # Gravité élevée car l'obfuscation cache souvent une attaque
+mitre_attack:                                                 # Lien MITRE ATT&CK
+  tactic: Defense Evasion                                     # Tactique : échapper aux défenses / dissimuler le code
+  technique_id: T1027                                         # Technique : fichiers ou informations obfusqués
+  technique_name: Obfuscated Files or Information             # Nom de la technique
+
+logsource:                                                    # Source de logs attendue
+  product: windows                                            # Windows
+  category: process_creation                                  # Création de processus
+
+detection:                                                    # Critères de détection
+  selection:                                                  # Tous ces champs doivent correspondre
+    EventID: 1                                                # Sysmon EventID 1 (création de processus)
+    Image|endswith: '\powershell.exe'                         # Le programme lancé est PowerShell
+    CommandLine|contains:                                     # La commande contient l'argument d'encodage Base64
+      - ' -enc '                                              # Forme courte utilisée par les attaquants
+      - ' -encodedcommand '                                   # Forme longue équivalente
+  condition: selection                                        # Condition finale

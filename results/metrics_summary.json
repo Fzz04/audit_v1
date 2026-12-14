@@ -1,0 +1,17 @@
+{
+  "techniques_perimetre_total": 13,
+  "techniques_presentes_logs": 10,
+  "techniques_detectees": 7,
+  "couverture_mitre_perimetre_pct": 53.8,
+  "taux_detection_techniques_presentes_pct": 70.0,
+  "taux_detection_scenarios_pct": 100.0,
+  "angles_morts_total": 6,
+  "angles_morts_detection": 3,
+  "angles_morts_collecte": 3,
+  "alertes_unitaires_total": 24,
+  "vrais_positifs_unitaires": 12,
+  "faux_positifs_unitaires": 12,
+  "taux_faux_positifs_unitaires_pct": 50.0,
+  "incidents_correles_total": 3,
+  "faux_positifs_correles": 0
+}

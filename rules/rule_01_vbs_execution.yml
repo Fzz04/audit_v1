@@ -1,0 +1,24 @@
+# Règle Sigma 01 : Détection d'exécution de script VBS (T1059.005)
+title: Execution de script Visual Basic (VBS)                 # Titre court et lisible de la règle
+id: cybercorp-rule-01                                         # Identifiant unique interne chez CYBERCORP
+status: experimental                                          # Statut (experimental, test, stable)
+description: Detecte le lancement d'un script .vbs via wscript.exe ou cscript.exe  # Ce que repère la règle
+author: Audit SOC CYBERCORP                                   # Auteur de la règle
+level: medium                                                 # Niveau de gravité (low, medium, high, critical)
+mitre_attack:                                                 # Référence au référentiel MITRE ATT&CK
+  tactic: Execution                                           # Tactique ATT&CK (le "pourquoi")
+  technique_id: T1059.005                                     # Code de la technique ATT&CK (le "comment")
+  technique_name: Visual Basic                                # Nom officiel de la technique
+
+logsource:                                                    # Source de logs nécessaire pour cette règle
+  product: windows                                            # Système d'exploitation ciblé
+  category: process_creation                                  # Type d'événement : création de processus
+
+detection:                                                    # Conditions logiques de déclenchement
+  selection:                                                  # Bloc de critères à vérifier simultanément (ET logique)
+    EventID: 1                                                # Sysmon EventID 1 = création de processus
+    Image|endswith:                                           # Le chemin du programme lancé doit se terminer par l'un de ces noms
+      - '\wscript.exe'                                        # Interpréteur VBS graphique Windows
+      - '\cscript.exe'                                        # Interpréteur VBS en ligne de commande
+    CommandLine|contains: '.vbs'                              # La ligne de commande doit mentionner un fichier .vbs
+  condition: selection                                        # L'alerte se déclenche si 'selection' est vraie

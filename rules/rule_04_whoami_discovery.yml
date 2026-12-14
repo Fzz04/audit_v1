@@ -1,0 +1,21 @@
+# Règle Sigma 04 : Découverte de l'utilisateur courant avec whoami.exe (T1033)
+title: Decouverte utilisateur via whoami.exe                  # Titre de la règle
+id: cybercorp-rule-04                                         # Identifiant unique
+status: experimental                                          # Statut
+description: Detecte l'execution de whoami.exe pour verifier les droits du compte compromis
+author: Audit SOC CYBERCORP                                   # Auteur
+level: low                                                    # Gravité faible (souvent utilisé aussi par des admins)
+mitre_attack:                                                 # Référence MITRE ATT&CK
+  tactic: Discovery                                           # Tactique : reconnaissance interne
+  technique_id: T1033                                         # Technique : découverte du propriétaire/utilisateur
+  technique_name: System Owner/User Discovery                 # Nom de la technique
+
+logsource:                                                    # Source de logs
+  product: windows                                            # Windows
+  category: process_creation                                  # Création de processus
+
+detection:                                                    # Critères
+  selection:                                                  # Correspondance exacte sur EventID et Image
+    EventID: 1                                                # Sysmon EventID 1
+    Image|endswith: '\whoami.exe'                             # Le binaire exécuté est whoami.exe
+  condition: selection                                        # Condition finale

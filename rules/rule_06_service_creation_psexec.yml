@@ -1,0 +1,22 @@
+# Règle Sigma 06 : Installation d'un nouveau service Windows (T1569.002)
+title: Creation d'un nouveau service Windows                  # Titre de la règle
+id: cybercorp-rule-06                                         # Identifiant unique
+status: experimental                                          # Statut
+description: Detecte l'enregistrement d'un nouveau service (methode typique de PsExec en mouvement lateral)
+author: Audit SOC CYBERCORP                                   # Auteur
+level: high                                                   # Gravité élevée
+mitre_attack:                                                 # Référence MITRE ATT&CK
+  tactic: Execution                                           # Tactique : exécution via service système
+  technique_id: T1569.002                                     # Technique : Service Execution
+  technique_name: Service Execution                           # Nom officiel
+
+logsource:                                                    # Sources de logs Windows
+  product: windows                                            # Windows
+  service: system_or_security                                 # Journaux System (7045) et Security (4697)
+
+detection:                                                    # Critères de détection
+  selection:                                                  # Correspondance sur les Event IDs d'installation de service
+    EventID:                                                  # L'un de ces deux Event IDs doit apparaître
+      - 7045                                                  # Journal System : un service a été installé dans le système
+      - 4697                                                  # Journal Security : un service a été installé (audit sécurité)
+  condition: selection                                        # Condition finale
